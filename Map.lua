@@ -223,7 +223,8 @@ function ns.OnMemberOffline(name)
 end
 local offlinePattern
 ns.On("CHAT_MSG_SYSTEM", function(_, text)
-  if type(text) ~= "string" or type(ERR_FRIEND_OFFLINE_S) ~= "string" then return end
+  -- (28.11.2026, /gn diag) a secret string has type "string" but must not be indexed
+  if type(text) ~= "string" or not ns.Usable(text) or type(ERR_FRIEND_OFFLINE_S) ~= "string" then return end
   offlinePattern = offlinePattern or ("^" .. ERR_FRIEND_OFFLINE_S:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0"):gsub("%%%%s", "(.+)") .. "$")
   local who = text:match(offlinePattern)
   if not who then return end

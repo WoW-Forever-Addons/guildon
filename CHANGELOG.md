@@ -1,5 +1,9 @@
 # Changes
 
+## 0.13.7
+
+- **Error on system messages fixed:** some system messages of the game arrive as protected text that addons must not read. Guildon tried to read them for "has gone offline" and raised an error (Comm.lua:115, Map.lua:228). It now skips such messages.
+
 ## 0.13.6
 
 - **Alts from your realm only:** the alts line in tooltips names only characters on the player's own realm or in the guild, not every character of the account on other realms.
