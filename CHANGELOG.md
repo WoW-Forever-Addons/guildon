@@ -1,5 +1,9 @@
 # Changes
 
+## 0.13.8
+
+- **Shared Don library:** updated to the current version of the Don addons (number fields in the options, tidier option pages).
+
 ## 0.13.7
 
 - **Error on system messages fixed:** some system messages of the game arrive as protected text that addons must not read. Guildon tried to read them for "has gone offline" and raised an error (Comm.lua:115, Map.lua:228). It now skips such messages.
