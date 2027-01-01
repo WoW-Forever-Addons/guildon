@@ -81,6 +81,8 @@ local ITEMS = {
   -- DonCore (Settings minor 6 ns.LookOption, on ns since Core.lua's Attach), still the boolean db.blizzLook. No onChange:
   -- Changed() below does the switch, and DonCore's window would run an onChange a second time (donCommon).
   ns.LookOption({ addon = "Guildon", category = "Guildon: Map & Members" }),
+  -- (01.01.2027) the note at the start of the game when a newer version is out (DonCore Settings 9, module Version)
+  ns.VersionOption({ addon = "Guildon" }),
   { key = "minimapButton", name = "Minimap button", tip = "Shows the Guildon button at the minimap. All Guildon parts share it." },
   { kind = "button", optKey = "button:resetWindow", name = "Reset window position", button = "Reset",
     tip = "Puts the Guildon window back in the middle of the screen at its first size.", onClick = function() if ns.ResetWindow then ns.ResetWindow() end end },
